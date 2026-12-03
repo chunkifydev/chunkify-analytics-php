@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ChunkifyAnalytics;
 
+use ChunkifyAnalytics\Core\Attributes\Optional;
 use ChunkifyAnalytics\Core\Attributes\Required;
 use ChunkifyAnalytics\Core\Concerns\SdkModel;
 use ChunkifyAnalytics\Core\Contracts\BaseModel;
@@ -16,6 +17,7 @@ use ChunkifyAnalytics\Core\Contracts\BaseModel;
  *   height: float|null,
  *   playingTimeMs: float,
  *   width: float|null,
+ *   preview?: bool|null,
  * }
  */
 final class RenditionPlayingTime implements BaseModel
@@ -40,6 +42,12 @@ final class RenditionPlayingTime implements BaseModel
 
     #[Required]
     public ?float $width;
+
+    /**
+     * True when Chunkify served its preview because the selected rendition was still being encoded. The other fields then describe the preview. Omitted otherwise.
+     */
+    #[Optional]
+    public ?bool $preview;
 
     /**
      * `new RenditionPlayingTime()` is missing required properties by the API.
@@ -85,6 +93,7 @@ final class RenditionPlayingTime implements BaseModel
         ?float $height,
         float $playingTimeMs,
         ?float $width,
+        ?bool $preview = null,
     ): self {
         $self = new self;
 
@@ -94,6 +103,8 @@ final class RenditionPlayingTime implements BaseModel
         $self['height'] = $height;
         $self['playingTimeMs'] = $playingTimeMs;
         $self['width'] = $width;
+
+        null !== $preview && $self['preview'] = $preview;
 
         return $self;
     }
@@ -142,6 +153,17 @@ final class RenditionPlayingTime implements BaseModel
     {
         $self = clone $this;
         $self['width'] = $width;
+
+        return $self;
+    }
+
+    /**
+     * True when Chunkify served its preview because the selected rendition was still being encoded. The other fields then describe the preview. Omitted otherwise.
+     */
+    public function withPreview(bool $preview): self
+    {
+        $self = clone $this;
+        $self['preview'] = $preview;
 
         return $self;
     }

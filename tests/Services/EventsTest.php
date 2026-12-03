@@ -172,6 +172,7 @@ final class EventsTest extends TestCase
                         'height' => 0,
                         'playingTimeMs' => 0,
                         'width' => 0,
+                        'preview' => true,
                     ],
                 ],
                 'renditionSwitchCount' => null,

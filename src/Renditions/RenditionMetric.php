@@ -9,7 +9,7 @@ use ChunkifyAnalytics\Core\Concerns\SdkModel;
 use ChunkifyAnalytics\Core\Contracts\BaseModel;
 
 /**
- * One rendition identified by its dimensions, codec, declared bitrate and frame rate.
+ * One rendition identified by its dimensions, codec, declared bitrate and frame rate, or a Chunkify preview identified without its bitrate.
  *
  * @phpstan-type RenditionMetricShape = array{
  *   bitrateBps: float|null,
@@ -18,6 +18,7 @@ use ChunkifyAnalytics\Core\Contracts\BaseModel;
  *   height: float|null,
  *   playingTimeMs: float,
  *   playingTimeRatio: float,
+ *   preview: bool,
  *   views: int,
  *   width: float|null,
  * }
@@ -28,7 +29,7 @@ final class RenditionMetric implements BaseModel
     use SdkModel;
 
     /**
-     * Declared rendition bitrate in bits per second, not measured network throughput.
+     * Declared rendition bitrate in bits per second, not measured network throughput. Preview rows report the bitrate averaged over their playing time.
      */
     #[Required('bitrate_bps')]
     public ?float $bitrateBps;
@@ -64,6 +65,12 @@ final class RenditionMetric implements BaseModel
     public float $playingTimeRatio;
 
     /**
+     * True for playing time on the Chunkify preview served while the selected rendition was still being encoded.
+     */
+    #[Required]
+    public bool $preview;
+
+    /**
      * Distinct attempts with positive playing time for this rendition.
      */
     #[Required]
@@ -87,6 +94,7 @@ final class RenditionMetric implements BaseModel
      *   height: ...,
      *   playingTimeMs: ...,
      *   playingTimeRatio: ...,
+     *   preview: ...,
      *   views: ...,
      *   width: ...,
      * )
@@ -102,6 +110,7 @@ final class RenditionMetric implements BaseModel
      *   ->withHeight(...)
      *   ->withPlayingTimeMs(...)
      *   ->withPlayingTimeRatio(...)
+     *   ->withPreview(...)
      *   ->withViews(...)
      *   ->withWidth(...)
      * ```
@@ -123,6 +132,7 @@ final class RenditionMetric implements BaseModel
         ?float $height,
         float $playingTimeMs,
         float $playingTimeRatio,
+        bool $preview,
         int $views,
         ?float $width,
     ): self {
@@ -134,6 +144,7 @@ final class RenditionMetric implements BaseModel
         $self['height'] = $height;
         $self['playingTimeMs'] = $playingTimeMs;
         $self['playingTimeRatio'] = $playingTimeRatio;
+        $self['preview'] = $preview;
         $self['views'] = $views;
         $self['width'] = $width;
 
@@ -141,7 +152,7 @@ final class RenditionMetric implements BaseModel
     }
 
     /**
-     * Declared rendition bitrate in bits per second, not measured network throughput.
+     * Declared rendition bitrate in bits per second, not measured network throughput. Preview rows report the bitrate averaged over their playing time.
      */
     public function withBitrateBps(?float $bitrateBps): self
     {
@@ -202,6 +213,17 @@ final class RenditionMetric implements BaseModel
     {
         $self = clone $this;
         $self['playingTimeRatio'] = $playingTimeRatio;
+
+        return $self;
+    }
+
+    /**
+     * True for playing time on the Chunkify preview served while the selected rendition was still being encoded.
+     */
+    public function withPreview(bool $preview): self
+    {
+        $self = clone $this;
+        $self['preview'] = $preview;
 
         return $self;
     }

@@ -71,13 +71,13 @@ final class BrowserContext implements BaseModel
     public ?string $osVersion;
 
     /**
-     * Current document HTTP(S) origin, without credentials. Null when unavailable or longer than 2048 characters.
+     * HTTP(S) origin of the page the viewer sees, without credentials. In an iframe, such as an embed, this is the top-level page. Null when unavailable or longer than 2048 characters.
      */
     #[Optional('page_origin', nullable: true)]
     public ?string $pageOrigin;
 
     /**
-     * Current document pathname, without query parameters or fragment. Null when unavailable or longer than 2048 characters. Paths may contain application-defined identifiers.
+     * Pathname of the page the viewer sees, without query parameters or fragment. Null when unavailable, longer than 2048 characters, or when the top-level page of an iframe is on another site. Paths may contain application-defined identifiers.
      */
     #[Optional('page_path', nullable: true)]
     public ?string $pagePath;
@@ -241,7 +241,7 @@ final class BrowserContext implements BaseModel
     }
 
     /**
-     * Current document HTTP(S) origin, without credentials. Null when unavailable or longer than 2048 characters.
+     * HTTP(S) origin of the page the viewer sees, without credentials. In an iframe, such as an embed, this is the top-level page. Null when unavailable or longer than 2048 characters.
      */
     public function withPageOrigin(?string $pageOrigin): self
     {
@@ -252,7 +252,7 @@ final class BrowserContext implements BaseModel
     }
 
     /**
-     * Current document pathname, without query parameters or fragment. Null when unavailable or longer than 2048 characters. Paths may contain application-defined identifiers.
+     * Pathname of the page the viewer sees, without query parameters or fragment. Null when unavailable, longer than 2048 characters, or when the top-level page of an iframe is on another site. Paths may contain application-defined identifiers.
      */
     public function withPagePath(?string $pagePath): self
     {
