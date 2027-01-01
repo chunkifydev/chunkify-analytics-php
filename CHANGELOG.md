@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/chunkifydev/chunkify-analytics-php/compare/v0.10.0...v0.10.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **api:** regenerate analytics SDKs ([7debbca](https://github.com/chunkifydev/chunkify-analytics-php/commit/7debbca639d61b2a6dab0833792685f7778b53cb))
+
 ## [0.10.0](https://github.com/chunkifydev/chunkify-analytics-php/compare/v0.9.0...v0.10.0) (2026-11-24)
 
 
